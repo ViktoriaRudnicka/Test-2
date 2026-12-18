@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Екзамен ФТ та ЕТ — Інтерактивний тренажер (ХНУ)</title>
+  <style>
+    :root {
+      --bg: #f4f7f8;
+      --surface: #ffffff;
+      --surface-alt: #eef3f5;
+      --border: #d7e1e6;
+      --text: #142229;
+      --text-muted: #526570;
+      --primary: #0d9488;
+      --primary-hover: #0f766e;
+      --primary-soft: #ccfbf1;
+      --primary-soft-text: #115e59;
+      --accent: #0284c7;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --success-text: #166534;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --warning-text: #92400e;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --danger-text: #991b1b;
+      --shadow: 0 8px 24px rgba(15, 35, 45, 0.06);
+      --radius: 16px;
+    }
+
+    html.dark {
+      --bg: #0c1418;
+      --surface: #131f26;
+      --surface-alt: #1b2a33;
+      --border: #283b47;
+      --text: #ecf3f6;
+      --text-muted: #93a8b5;
+      --primary: #14b8a6;
+      --primary-hover: #2dd4bf;
+      --primary-soft: #134e4a;
+      --primary-soft-text: #99f6e4;
+      --accent: #38bdf8;
+      --success: #22c55e;
+      --success-soft: #14532d;
+      --success-text: #bbf7d0;
+      --warning: #f59e0b;
+      --warning-soft: #451a03;
+      --warning-text: #fde68a;
+      --danger: #ef4444;
+      --danger-soft: #450a0a;
+      --danger-text: #fecaca;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      font-weight: 600;
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .header-inner {
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .brand-text p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 155px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+
+    .btn-icon {
+      padding: 9px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .btn-icon:hover {
+      border-color: var(--primary);
+    }
+
+    .btn-danger-outline {
+      color: var(--danger);
+    }
+
+    .btn-danger-outline:hover {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    /* Navigation Tabs */
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 18px 0;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .tab-btn {
+      padding: 11px 10px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      border-radius: 11px;
+      text-align: center;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: var(--surface-alt);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+    }
+
+    /* Panels & Filters */
+    .panel {
+      display: none;
+      animation: fadeIn 0.2s ease;
+      padding-bottom: 36px;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+
+    .input-field, .select-field {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .input-field:focus, .select-field:focus {
+      border-color: var(--primary);
+    }
+
+    .input-grow {
+      flex: 1 1 220px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 11px 18px;
+      font-size: 14px;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 16px;
+      font-size: 14px;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+    }
+
+    /* Flashcards */
+    .fc-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge-cat {
+      background: var(--primary-soft);
+      color: var(--primary-soft-text);
+    }
+
+    .badge-know {
+      background: var(--success-soft);
+      color: var(--success-text);
+    }
+
+    .badge-learn {
+      background: var(--warning-soft);
+      color: var(--warning-text);
+    }
+
+    .flashcard {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 24px;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .flashcard:hover {
+      border-color: var(--primary);
+    }
+
+    .flashcard.revealed {
+      border-color: var(--primary);
+    }
+
+    .fc-question {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-top: 10px;
+    }
+
+    .fc-hint {
+      margin-top: 24px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .fc-answer-wrap {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .fc-answer-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .fc-answer-text {
+      font-size: 15.5px;
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+
+    .fc-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-repeat {
+      background: var(--warning-soft);
+      color: var(--warning-text);
+      border: 1px solid var(--warning);
+      padding: 13px 16px;
+      font-size: 15px;
+    }
+
+    .btn-know {
+      background: var(--success);
+      color: #ffffff;
+      padding: 13px 16px;
+      font-size: 15px;
+    }
+
+    .btn-know:hover {
+      filter: brightness(1.06);
+    }
+
+    .fc-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Exam Simulator */
+    .exam-banner {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .exam-rules {
+      font-size: 13px;
+      color: var(--text-muted);
+      max-width: 600px;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .timer-display {
+      font-variant-numeric: tabular-nums;
+      font-size: 26px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      min-width: 104px;
+      text-align: center;
+    }
+
+    .timer-display.urgent {
+      border-color: var(--danger);
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .exam-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .exam-q-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .exam-q-card h3 {
+      font-size: 15.5px;
+      line-height: 1.4;
+    }
+
+    .exam-textarea {
+      width: 100%;
+      min-height: 130px;
+      resize: vertical;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .exam-model {
+      margin-top: 8px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border-left: 4px solid var(--primary);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .blitz-box {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .blitz-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    /* Quiz */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-chip {
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .quiz-question {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      align-items: flex-start;
+      padding: 14px 16px;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      font-weight: 500;
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .quiz-opt:disabled {
+      cursor: default;
+    }
+
+    .quiz-opt.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success-text);
+      font-weight: 600;
+    }
+
+    .quiz-opt.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger-text);
+    }
+
+    .quiz-feedback {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    /* Catalog / Cheat sheet */
+    .catalog-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .catalog-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    }
+
+    .catalog-head {
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .catalog-head:hover {
+      background: var(--surface-alt);
+    }
+
+    .catalog-q-title {
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    .catalog-num {
+      color: var(--primary);
+      font-weight: 800;
+      margin-right: 6px;
+    }
+
+    .catalog-body {
+      display: none;
+      padding: 14px 16px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 14.5px;
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+
+    .catalog-item.open .catalog-body {
+      display: block;
+    }
+
+    .catalog-footer {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    mark {
+      background: #fef08a;
+      color: #1e293b;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 720px) {
+      .tabs-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .exam-grid {
+        grid-template-columns: 1fr;
+      }
+      .fc-question {
+        font-size: 17px;
+      }
+      .fc-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge">ФТ/ЕТ</div>
+        <div class="brand-text">
+          <h1>Основи практичної діяльності у ФТ та ЕТ</h1>
+          <p>Хмельницький національний університет • Екзаменаційний тренажер (67 питань)</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="progress-pill">
+          <div class="progress-label">
+            <span>Вивчено («Знаю»)</span>
+            <span id="progress-text">0 / 67 (0%)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-bar"></div>
+          </div>
+        </div>
+        <button type="button" class="btn-icon" id="theme-btn" title="Змінити тему">🌓 Тема</button>
+        <button type="button" class="btn-icon btn-danger-outline" id="reset-btn" title="Скинути прогрес">↺ Скинути</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs-bar" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="flashcards">🗂️ Картки</button>
+      <button type="button" class="tab-btn" data-tab="exam">⏱️ Симулятор іспиту</button>
+      <button type="button" class="tab-btn" data-tab="quiz">🎯 Вікторина</button>
+      <button type="button" class="tab-btn" data-tab="catalog">📖 Шпаргалка (67)</button>
+    </nav>
+
+    <!-- 1. FLASHCARDS TAB -->
+    <section id="tab-flashcards" class="panel active">
+      <div class="toolbar">
+        <select id="fc-category" class="select-field" aria-label="Категорія"></select>
+        <select id="fc-status" class="select-field" aria-label="Статус">
+          <option value="all">Усі картки</option>
+          <option value="learning">Ще вчу / Нові</option>
+          <option value="known">Вивчені («Знаю»)</option>
+        </select>
+        <input type="search" id="fc-search" class="input-field input-grow" placeholder="Пошук за номером або текстом..." />
+        <button type="button" class="btn-secondary" id="fc-shuffle">🔀 Перемішати</button>
+      </div>
+
+      <div id="fc-empty" class="card-box" style="display:none; text-align:center;">
+        <p style="font-weight:700; margin-bottom:8px;">За обраними фільтрами карток не знайдено</p>
+        <button type="button" class="btn-primary" id="fc-clear-filters">Скинути фільтри</button>
+      </div>
+
+      <div id="fc-workspace">
+        <div class="fc-meta">
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span class="badge badge-cat" id="fc-cat-badge">Категорія</span>
+            <span class="badge badge-learn" id="fc-state-badge">Ще вчу</span>
+          </div>
+          <span id="fc-counter" style="font-weight:700;">Картка 1 з 67</span>
+        </div>
+
+        <div class="flashcard" id="flashcard-box" tabindex="0" role="button" aria-label="Перевернути картку">
+          <div>
+            <div style="font-size:13px; font-weight:800; color:var(--primary);" id="fc-num-label">Питання №1</div>
+            <div class="fc-question" id="fc-q-text"></div>
+          </div>
+
+          <div id="fc-hint" class="fc-hint">👆 Натисніть на картку або кнопку нижче, щоб побачити повну відповідь</div>
+
+          <div id="fc-answer-wrap" class="fc-answer-wrap" style="display:none;">
+            <div class="fc-answer-title">Еталонна відповідь за конспектом:</div>
+            <div class="fc-answer-text" id="fc-a-text"></div>
+          </div>
+        </div>
+
+        <div class="fc-actions">
+          <button type="button" class="btn-repeat" id="fc-mark-repeat">🔁 Ще повторити</button>
+          <button type="button" class="btn-know" id="fc-mark-know">✅ Знаю це питання</button>
+        </div>
+
+        <div class="fc-nav">
+          <button type="button" class="btn-secondary" id="fc-prev">← Назад</button>
+          <button type="button" class="btn-primary" id="fc-toggle-btn">Показати відповідь</button>
+          <button type="button" class="btn-secondary" id="fc-next">Далі →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. EXAM SIMULATOR TAB -->
+    <section id="tab-exam" class="panel">
+      <div class="card-box">
+        <div class="exam-banner">
+          <div class="exam-rules">
+            <strong>Регламент іспиту ХНУ:</strong> Ввімкнена камера • 2 питання для письмової відповіді від руки за <strong>10 хвилин</strong> • Демонстрація тексту викладачу • 1–3 додаткові усні питання без підказок.
+          </div>
+          <div class="timer-box">
+            <div class="timer-display" id="exam-timer">10:00</div>
+            <button type="button" class="btn-primary" id="exam-start-pause">▶ Старт</button>
+            <button type="button" class="btn-secondary" id="exam-timer-reset">↺ 10:00</button>
+            <button type="button" class="btn-secondary" id="exam-new-ticket">🎲 Новий білет</button>
+          </div>
+        </div>
+
+        <div class="exam-grid" id="exam-questions"></div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
+          <button type="button" class="btn-primary" id="exam-reveal-btn">👁️ Показати еталонні відповіді</button>
+          <button type="button" class="btn-secondary" id="exam-blitz-btn">🎤 Згенерувати 1–3 додаткові питання викладача</button>
+        </div>
+
+        <div id="exam-blitz-area" class="blitz-box" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- 3. QUIZ TAB -->
+    <section id="tab-quiz" class="panel">
+      <div class="card-box">
+        <div class="quiz-header">
+          <select id="quiz-category" class="select-field" aria-label="Категорія тесту"></select>
+          <div class="quiz-stats">
+            <div class="stat-chip">🔥 Серія: <span id="quiz-streak">0</span></div>
+            <div class="stat-chip">🏆 Рахунок: <span id="quiz-score">0 / 0</span></div>
+          </div>
+        </div>
+
+        <div style="font-size:12.5px; font-weight:800; color:var(--primary); margin-bottom:6px;" id="quiz-q-meta">Питання №1</div>
+        <div class="quiz-question" id="quiz-q-text"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+
+        <div id="quiz-feedback" class="quiz-feedback" style="display:none;"></div>
+
+        <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+          <button type="button" class="btn-primary" id="quiz-next-btn">Наступне тестове питання →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CATALOG / CHEAT SHEET TAB -->
+    <section id="tab-catalog" class="panel">
+      <div class="toolbar">
+        <input type="search" id="cat-search" class="input-field input-grow" placeholder="Швидкий пошук по всіх 67 питаннях і відповідях..." />
+        <select id="cat-filter" class="select-field" aria-label="Фільтр категорії"></select>
+        <button type="button" class="btn-secondary" id="cat-expand-all">Розгорнути всі</button>
+        <button type="button" class="btn-secondary" id="cat-collapse-all">Згорнути всі</button>
+      </div>
+      <div style="font-size:13px; color:var(--text-muted); margin-bottom:10px;" id="cat-count-label">Показано: 67 питань</div>
+      <div class="catalog-list" id="catalog-list"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // Повна база всіх 67 екзаменаційних питань (№1-64 + №60-62 в кінці документа)
+      var QUESTIONS = [
+        {
+          id: 1,
+          num: "1",
+          category: "Клінічні напрями реабілітації",
+          q: "Які завдання вирішують під час кардіореспіраторної реабілітації?",
+          a: "Збільшення толерантності до фізичних навантажень; активізація обміну речовин та тканинного дихання; забезпечення дренажного ефекту в органах та тканинах; нормалізація механізмів регуляції артеріального тиску; розвиток витривалості; розвиток дихальних м'язів; активізація екстракардіальних факторів кровообігу; нормалізація психоемоційного стану; покращення настрою; зменшення метеозалежності; збільшення еластичності тканин."
+        },
+        {
+          id: 2,
+          num: "2",
+          category: "Організація та періодизація",
+          q: "Що таке реабілітаційний цикл та скільки циклів може бути в кожному періоді та етапі?",
+          a: "Реабілітаційний цикл — одиниця організації надання реабілітаційної допомоги, яка включає проведення первинного реабілітаційного обстеження, встановлення мети та завдань реабілітації, призначення, планування та реалізацію програм терапії фахівцями з реабілітації та проведення завершального реабілітаційного обстеження з оцінкою результативності наданої реабілітаційної допомоги. Кожен етап та період складається принаймні з одного реабілітаційного циклу."
+        },
+        {
+          id: 3,
+          num: "3",
+          category: "Базові поняття",
+          q: "Що означає слово «реабілітація»?",
+          a: "Реабілітація (лат. «re» — повторення, відновлення, повернення; «ability» — можливість, здатність) — процес відновлення когось або чогось до початкового або попереднього стану."
+        },
+        {
+          id: 4,
+          num: "4",
+          category: "Базові поняття",
+          q: "Які існують заходи з реабілітації у сфері охорони здоров'я?",
+          a: "Медикаментозне лікування лікарем фізичної та реабілітаційної медицини, фізична терапія, ерготерапія, терапія мови та мовлення, забезпечення протезуванням, ортезуванням, допоміжними засобами реабілітації та медичними виробами."
+        },
+        {
+          id: 5,
+          num: "5",
+          category: "Базові поняття",
+          q: "Яке визначення дала ВООЗ поняттю «реабілітація»?",
+          a: "Реабілітація — це комплекс заходів, спрямованих на оптимізацію функціонування та зменшення обмеження життєдіяльності."
+        },
+        {
+          id: 6,
+          num: "6",
+          category: "Базові поняття",
+          q: "Що таке життєдіяльність та функціонування?",
+          a: "Життєдіяльність — це така форма організації життя і цілеспрямованої діяльності, яка визначена фізіологічними стимулами, мотивацією, емоціями людини з урахуванням фізичних та соціальних факторів, спрямована на забезпечення потреб людини.\nФункціонування — виконання своїх функцій (фізіологічних, побутових, робочих тощо), процес роботи, діяльності. Відповідно до МКФ «функціонування» людини охоплює всі її функції, види активності та участі. Терміни «функціонування» та «життєдіяльність» є синонімами, термін «повсякденне функціонування» є синонімом до терміну «повсякденна життєдіяльність» та «повсякденна активність»."
+        },
+        {
+          id: 7,
+          num: "7",
+          category: "Клінічні напрями реабілітації",
+          q: "Чим відрізняється реабілітація в педіатрії, в геріатрії та реабілітація спортсменів?",
+          a: "Реабілітація дітей потребує спеціальних педагогічних, комунікативних та методологічних підходів, адже діти виконують вказівки фахівців з реабілітації тільки тоді, коли їм цікаво. Значний акцент спрямовується на методики, які заохочують дітей докладати зусилля та самостійно виконувати завдання, а також поєднання терапії та ігрового формату (гейміфікації), що відбивається навіть в інтер'єрі закладів.\nУ людей похилого віку реабілітація пов'язана з підвищеною мультиморбідністю та геріатричними синдромами (когнітивна недостатність, пролежні, нетримання, падіння, функціональний спад і делірій) та спрямована на профілактику ускладнень і захворювань, терапію наявних захворювань, збільшення функціональних можливостей та комунікації.\nДля спортсменів особливістю є орієнтація на тривалість реабілітації (якнайшвидше повернення до тренувального та змагального процесу). Сприятливими є великий руховий досвід, фізіологічний та психологічний стан, високий рівень працездатності та інтенсивний обмін речовин, завдяки чому спортсмени відновлюються швидше за нетренованих людей."
+        },
+        {
+          id: 8,
+          num: "8",
+          category: "Заняттєва активність",
+          q: "Що таке когнітивне функціонування?",
+          a: "Когнітивне функціонування — це сукупність психічних процесів, пов'язаних зі сприйняттям, мисленням, увагою, пам'яттю, мовленням та іншими аспектами пізнавальної діяльності людини. Наприклад: концентрація уваги, ухвалення рішень, абстрактне мислення, планування і виконання планів тощо."
+        },
+        {
+          id: 9,
+          num: "9",
+          category: "Заняттєва активність",
+          q: "Що таке «заняттєва активність» та яка структура заняттєвої активності?",
+          a: "Заняттєва активність — цілеспрямована, тривала, регулярна, багатокомпонентна, бажана або очікувана діяльність, яка надає життю людини зміст і мету, є обов'язковою чи такою, яка приносить задоволення та відчуття досягнення.\nСтруктура: заняттєва активність, сфери заняттєвої активності, заняття, завдання, дії."
+        },
+        {
+          id: 10,
+          num: "10",
+          category: "Заняттєва активність",
+          q: "Які сфери заняттєвої активності існують?",
+          a: "Сфери: повсякденна активність, інструментальна активність повсякденного життя, робота, дозвілля, гра, освіта, відпочинок та сон, соціальна участь."
+        },
+        {
+          id: 11,
+          num: "11",
+          category: "Заняттєва активність",
+          q: "Що таке «повсякденна активність» та які види повсякденної активності існують?",
+          a: "Повсякденна активність або активність повсякденного життя (activities of daily living / ADLs) — сфера заняттєвої активності людини, яка охоплює справи повсякденної життєдіяльності, необхідні для задоволення базових потреб людини.\nВиди: гігієна, догляд за тілом, користування туалетом, одягання, приймання їжі, переміщення тіла та предметів."
+        },
+        {
+          id: 12,
+          num: "12",
+          category: "Клінічні напрями реабілітації",
+          q: "Які завдання вирішують під час реабілітації м'язово-скелетної системи?",
+          a: "Зменшення набряку, покращення обміну речовин; зменшення запалення; зменшення болю; збільшення амплітуди рухів у суглобах та еластичності тканин; збільшення сили м'язів; розвиток координації; покращення настрою; розвиток фізичних якостей для профілактики подальших травм або захворювань; за необхідності, надання допоміжних або адаптивних засобів."
+        },
+        {
+          id: 13,
+          num: "13",
+          category: "Заняттєва активність",
+          q: "Що таке «інструментальна активність повсякденного життя» та які види існують?",
+          a: "Інструментальна активність повсякденного життя (instrumental activities of daily living, IADLs) — сфера заняттєвої активності людини, яка охоплює складніші справи повсякденної життєдіяльності.\nВиди: опіка і догляд (за іншими, за дітьми, тваринами); облаштування помешкання, догляд за ним; керування або користування транспортом; менеджмент фінансів, здійснення покупок."
+        },
+        {
+          id: 14,
+          num: "14",
+          category: "Заняттєва активність",
+          q: "Що таке «робота» та які види роботи (заняттєвої активності) існують?",
+          a: "Робота — виконання заняттєвої активності за винагороду (фінансову, моральну).\nВиди: пошук роботи; виконання робочих обов'язків; проведення досліджень; волонтерська діяльність."
+        },
+        {
+          id: 15,
+          num: "15",
+          category: "Заняттєва активність",
+          q: "Що таке «дозвілля», «відпочинок» та «гра»?",
+          a: "Дозвілля — внутрішньо мотивована діяльність, яка є необов'язковою та виконується у вільний від обов'язкових занять час (від роботи, самообслуговування, сну).\nВідпочинок — діяльність, яка відмінна від робочої та виконується з довільним навантаженням і здійснює розслабляючий вплив на людину.\nГра — спонтанна або організована діяльність за певними правилами та/або ієрархією стосунків між учасниками гри, яка спрямована на розвагу, насолоду та радість. Учасниками гри можуть бути: люди, тварини, навколишні предмети, об'єкти власної уяви, комп'ютерні персонажі."
+        },
+        {
+          id: 16,
+          num: "16",
+          category: "Заняттєва активність",
+          q: "Що таке «освіта», «соціальна участь»?",
+          a: "Освіта — діяльність спрямована на опанування нових знань, формування нових вмінь та навичок.\nСоціальна участь — заняття, які забезпечують взаємодію у суспільних, громадських, сімейних справах."
+        },
+        {
+          id: 17,
+          num: "17",
+          category: "Базові поняття",
+          q: "Хто така людина з інвалідністю та особа з обмеженнями повсякденного функціонування?",
+          a: "Людина з інвалідністю — людина зі стійким обмеженням життєдіяльності, якій в порядку, визначеному законодавством, встановлено інвалідність. Для неповнолітніх осіб застосовують термін дитина з інвалідністю.\nОсоба з обмеженнями повсякденного функціонування — особа, яка внаслідок стану здоров'я або старіння втратила або може втратити здатність до участі у заняттєвій активності у спосіб і межах, звичайних для неї."
+        },
+        {
+          id: 18,
+          num: "18",
+          category: "Базові поняття",
+          q: "Скільки людей потребують реабілітації?",
+          a: "За даними Всесвітньої організації охорони здоров'я (ВООЗ, WHO), станом на січень 2023 року, в усьому світі приблизно 2,4 мільярда людей можуть отримати користь від реабілітації. В країнах з низьким та середнім рівнем доходу понад 50% населення потребує реабілітації."
+        },
+        {
+          id: 19,
+          num: "19",
+          category: "Базові поняття",
+          q: "Внаслідок чого виникають порушення функціонування або обмеження життєдіяльності пов'язані зі станами здоров'я?",
+          a: "Внаслідок нездорового способу життя; рівня життя; порушення техніки безпеки в процесі діяльності людини, порушення ергономіки професійної та побутової діяльності; впливом генетичних, вірусних, бактеріальних чинників; внаслідок стихійних катастроф, соціальних конфліктів, дорожньо-транспортних або промислових аварій."
+        },
+        {
+          id: 20,
+          num: "20",
+          category: "Рухова активність",
+          q: "Які переваги правильно дозованої рухової активності для фізичного здоров'я?",
+          a: "Збільшення фізичної працездатності, збільшення сили м'язів та міцності скелетно-м'язової системи, поліпшення координації та рівноваги, поліпшення гнучкості, рухливості та еластичності, збільшення ефективності активності та участі, зменшення болю та запальних процесів, покращення трофіки та зменшення набряків, збільшення резистентності до хвороб, може сприяти зменшенню випадків госпіталізації, в тому числі і повторної."
+        },
+        {
+          id: 21,
+          num: "21",
+          category: "Рухова активність",
+          q: "Які переваги правильно дозованої рухової активності для психічного здоров'я?",
+          a: "Нормалізація психоемоційного стану, покращення настрою та емоцій, підвищення впевненості у собі, виникає відчуття виконаної справи, розвиток здатності долати труднощі та психологічні наслідки хвороб або травм, розвиток свідомого та активного ставлення до себе, розвиток самоконтролю та дисципліни."
+        },
+        {
+          id: 22,
+          num: "22",
+          category: "Рухова активність",
+          q: "Які переваги правильно дозованої рухової активності для соціального здоров'я?",
+          a: "Збільшення продуктивності праці, створення передумов для повернення до попередньої роботи або опанування нової роботи, сприяння соціальній інтеграції людини у суспільство, створення передумов для налагодження комунікації та участі, сприяння налагодженню дружніх взаємовідносин, зменшення витрат на медичну допомогу, зменшення витрат на догляд та соціальну допомогу."
+        },
+        {
+          id: 23,
+          num: "23",
+          category: "Система охорони здоров'я",
+          q: "Які існують види реабілітації та форми реабілітаційних заходів?",
+          a: "Види: реабілітація у сфері охорони здоров'я; психологічна реабілітація; соціальна реабілітація (до якої відноситься професійна, психолого-педагогічна реабілітація, правова та соціальна реабілітація сімей, дітей та молоді); фізкультурно-спортивна реабілітація.\nФорми реабілітаційних заходів: надання реабілітаційних послуг (фізична терапія, ерготерапія, терапія мови й мовлення, психотерапія, ортезування, протезування, санаторно-курортне лікування); забезпечення допоміжними засобами реабілітації, медичними виробами; освіта, професійна орієнтація, сприяння в працевлаштуванні, виробнича адаптація; організація фізкультурно-спортивних та оздоровчих заходів; матеріальне забезпечення."
+        },
+        {
+          id: 24,
+          num: "24",
+          category: "Система охорони здоров'я",
+          q: "Дайте визначення поняттю «Охорона здоров'я».",
+          a: "Охорона здоров'я — система заходів, спрямованих на збереження та відновлення фізіологічних і психологічних функцій, оптимальної працездатності та соціальної активності людини при максимальній біологічно можливій індивідуальній тривалості її життя. Тобто, ця сфера спрямована на надання екстреної, первинної, спеціалізованої та паліативної медичної допомоги та медичної реабілітації."
+        },
+        {
+          id: 25,
+          num: "25",
+          category: "Система охорони здоров'я",
+          q: "Дайте визначення поняттю «Реабілітація у сфері охорони здоров'я».",
+          a: "Реабілітація у сфері охорони здоров'я — це комплекс лікувальних та профілактичних заходів, що здійснюють фахівці з реабілітації особі з обмеженнями повсякденного функціонування (або такій, у якої можуть виникнути обмеження повсякденного функціонування) для досягнення та підтримання оптимального рівня функціонування та якості життя у її середовищі."
+        },
+        {
+          id: 26,
+          num: "26",
+          category: "Система охорони здоров'я",
+          q: "Яка мета та завдання реабілітації в системі охорони здоров'я?",
+          a: "Мета реабілітації в системі охорони здоров'я — максимально повне поліпшення функціонування людини, яка зазнала або може зазнати обмежень внаслідок стану здоров'я.\nЗавдання:\n1. Відновлення, розвиток або компенсація здатності людини до фізичного та когнітивного функціонування, яке для неї є бажаним або необхідним.\n2. Відновлення, розвиток або компенсація можливостей людини до участі в суспільному житті.\n3. Активізація саногенезу шляхом стимулювання адаптаційних, трофічних та обмінних процесів, або сповільнення патогенезу.\n4. Стимулювання та розвиток резистентності організму, імунітету.\n5. Модифікація особистих факторів та факторів середовища.\n6. Профілактика коморбідних станів, ускладнень і рецидивів захворювань, обмежень життєдіяльності."
+        },
+        {
+          id: 27,
+          num: "27",
+          category: "Клінічні напрями реабілітації",
+          q: "Які завдання вирішують під час реабілітації м'язово-скелетної системи? (повтор у білетах)",
+          a: "Зменшення набряку, покращення обміну речовин; зменшення запалення; зменшення болю; збільшення амплітуди рухів у суглобах та еластичності тканин; збільшення сили м'язів; розвиток координації; покращення настрою; розвиток фізичних якостей для профілактики подальших травм або захворювань; за необхідності, надання допоміжних або адаптивних засобів."
+        },
+        {
+          id: 28,
+          num: "28",
+          category: "Клінічні напрями реабілітації",
+          q: "Які завдання вирішують під час кардіореспіраторної реабілітації? (повтор у білетах)",
+          a: "Збільшення толерантності до фізичних навантажень; активізація обміну речовин та тканинного дихання; забезпечення дренажного ефекту в органах та тканинах; нормалізація механізмів регуляції артеріального тиску; розвиток витривалості; розвиток дихальних м'язів; активізація екстракардіальних факторів кровообігу; нормалізація психоемоційного стану; покращення настрою; зменшення метеозалежності; збільшення еластичності тканин."
+        },
+        {
+          id: 29,
+          num: "29",
+          category: "Клінічні напрями реабілітації",
+          q: "Які завдання вирішують під час нейрореабілітації?",
+          a: "Стимулювання нейропластичності для відновлення та розвитку рухових, сенсорних та когнітивних функцій; розвиток фізичних якостей, зокрема сили та координації; розвиток здатності до соціального функціонування; покращення настрою; зменшення болю."
+        },
+        {
+          id: 30,
+          num: "30",
+          category: "Клінічні напрями реабілітації",
+          q: "Які завдання вирішують під час психологічної реабілітації?",
+          a: "Діагностика та нормалізація психічних функцій людини; відновлення порушених (втрачених) психічних функцій до оптимального рівня їх вираженості; корекція особистості для забезпечення ефективного функціонування в соціумі; надання допомоги у відновленні конструктивних відносин у сім'ї та суспільстві; розвиток адаптивних механізмів до екстремальних подій; опанування методів саморегуляції та керування стресом; запобігання психологічному травмуванню та психічним розладам; проведення психопрофілактичної та психокорекційної роботи із сім'єю людини; формування позитивних реакцій, мотивацій, соціальних установок на життя та професійну діяльність."
+        },
+        {
+          id: 31,
+          num: "31",
+          category: "Клінічні напрями реабілітації",
+          q: "Чим відрізняється реабілітація в педіатрії, в геріатрії та реабілітація спортсменів? (повтор у білетах)",
+          a: "Педіатрія: спеціальні педагогічні, комунікативні та методологічні підходи, гейміфікація, заохочення дитини до самостійних дій та зацікавленості.\nГеріатрія: підвищена мультиморбідність та геріатричні синдроми (когнітивна недостатність, пролежні, нетримання, падіння, функціональний спад, делірій); профілактика ускладнень, терапія наявних хвороб, збільшення функціональних можливостей та комунікації.\nСпортсмени: орієнтація на швидкість відновлення для повернення до тренувань і змагань, чому сприяють великий руховий досвід, висока працездатність та інтенсивний обмін речовин."
+        },
+        {
+          id: 32,
+          num: "32",
+          category: "Клінічні напрями реабілітації",
+          q: "Дайте коротку характеристику розладам комунікації та ковтання.",
+          a: "Афазія — розлад мови; дислексія — розлад читання; дисграфія — розлад письма; дисфонія — розлад голосу; клаттеринг — розлад плавності мовлення; група функціональних та органічних розладів мовлення; група когнітивно-комунікативних розладів мовлення; розлади комунікативної взаємодії; розлади ковтання (захоплення їжі, кусання, жування, транспортування, ковтання, управління слиною)."
+        },
+        {
+          id: 33,
+          num: "33",
+          category: "Організація та періодизація",
+          q: "Перерахуйте складові реабілітаційного плану.",
+          a: "• загальна мета реабілітації;\n• завдання реабілітації з визначенням орієнтовних термінів їх досягнення;\n• реабілітаційний прогноз;\n• перелік необхідних реабілітаційних заходів та методів;\n• місце (місця) проведення реабілітаційних заходів;\n• перелік фахівців з реабілітації;\n• перелік необхідного реабілітаційного та іншого обладнання;\n• опис можливих потреб у продовженні надання реабілітаційної допомоги в іншому реабілітаційному закладі, відділенні, підрозділі відповідно до рівня функціональних обмежень, можливостей, побажань, очікувань, прагнень особи."
+        },
+        {
+          id: 34,
+          num: "34",
+          category: "Організація та періодизація",
+          q: "Для чого створювати періодизацію реабілітаційного процесу та які складові періодизації існують?",
+          a: "Періодизація в реабілітації є важливим етапом в процесі планування реабілітаційних послуг та сприяє збільшенню ефективності організації реабілітаційних втручань. Періодизація реабілітаційного процесу складається з часової характеристики (періоди, етапи та обсяг) та режиму реабілітаційних втручань (ступінь участі пацієнта, рівень навантаження та рухові режими)."
+        },
+        {
+          id: 35,
+          num: "35",
+          category: "Організація та періодизація",
+          q: "Які існують періоди реабілітації та які завдання визначені для кожного періоду?",
+          a: "Гострий: стабілізація стану пацієнта, профілактика ускладнень, активізація процесів відновлення, саногенезу, нейропластичності.\nПіслягострий: зменшення патологічних процесів зумовлених хворобою чи травмою; відновлення втрачених функцій та активності; за необхідності, навчання та адаптація пацієнта та його близьких до нових умов життя пов'язаних зі станом здоров'я або інвалідністю.\nДовготривалий: розвиток або підтримка функціонування або уповільнення регресу функціонування (періодична підтримуюча реабілітаційна допомога)."
+        },
+        {
+          id: 36,
+          num: "36",
+          category: "Організація та періодизація",
+          q: "Які етапи реабілітації має проходити кожен пацієнт? Дайте коротку характеристику кожного етапу.",
+          a: "Початковий етап — необхідний для формування у пацієнта розуміння специфіки реабілітаційного процесу, індивідуалізації та оптимізації реабілітаційних втручань, запобігання травмам та перенапруженням.\nРозвиваючий етап — необхідний для стимулювання відновних процесів, розвитку необхідних функцій та активностей за МКФ, розширення функціональних можливостей та адаптаційних резервів, формування необхідних рефлексів.\nПідтримуючий етап — необхідний для збереження досягнутого рівня функціонування та профілактики повторних випадків захворювання."
+        },
+        {
+          id: 37,
+          num: "37",
+          category: "Організація та періодизація",
+          q: "Які етапи визначені наказом МОЗ на реабілітаційних маршрутах?",
+          a: "1) Етап надання реабілітаційної допомоги протягом гострого реабілітаційного періоду;\n2) Етап надання реабілітаційної допомоги в стаціонарних умовах протягом післягострого реабілітаційного періоду;\n3) Етап надання реабілітаційної допомоги в амбулаторних умовах протягом післягострого реабілітаційного періоду;\n4) Етап надання реабілітаційної допомоги протягом довготривалого реабілітаційного періоду."
+        },
+        {
+          id: 38,
+          num: "38",
+          category: "Організація та періодизація",
+          q: "Що таке година реабілітації та реабілітаційна сесія?",
+          a: "Година реабілітації — одиниця виміру роботи фахівців з реабілітації, яка дорівнює 60 хвилинам.\nРеабілітаційна сесія — година реабілітації або її частина, протягом якої фахівець з реабілітації або група фахівців з реабілітації надають реабілітаційну допомогу особі, яка потребує реабілітації, у безпосередньому контакті з цією особою."
+        },
+        {
+          id: 39,
+          num: "39",
+          category: "Організація та періодизація",
+          q: "Що таке реабілітаційний цикл та скільки циклів може бути в кожному періоді та етапі? (повтор у білетах)",
+          a: "Реабілітаційний цикл — одиниця організації надання реабілітаційної допомоги, яка включає проведення первинного реабілітаційного обстеження, встановлення мети та завдань реабілітації, призначення, планування та реалізацію програм терапії фахівцями з реабілітації та проведення завершального реабілітаційного обстеження з оцінкою результативності наданої реабілітаційної допомоги. Кожен етап та період складається принаймні з одного реабілітаційного циклу."
+        },
+        {
+          id: 40,
+          num: "40",
+          category: "Організація та періодизація",
+          q: "Які бувають добові та тижневі обсяги реабілітаційної допомоги?",
+          a: "• Високий обсяг — від 3 годин реабілітації на добу або від 15 годин на тиждень.\n• Середній обсяг — від 1 до 2 годин реабілітації на добу або від 5 до 10 годин на тиждень.\n• Низький обсяг — до 1 години реабілітації на добу або до 5 годин на тиждень."
+        },
+        {
+          id: 41,
+          num: "41",
+          category: "Режими та принципи",
+          q: "Які бувають режими реабілітаційних втручань за ступенем участі пацієнта? Дайте коротку характеристику.",
+          a: "• Пасивний — процедуру або дію виконує фахівець з реабілітації або реабілітаційне обладнання;\n• Пасивно-активний — фахівець або реабілітаційне обладнання виконує основне навантаження, а пацієнт допомагає;\n• Активно-пасивний — пацієнт виконує основне навантаження, а фахівець чи реабілітаційне обладнання допомагає;\n• Активний — пацієнт самостійно виконує процедуру або дію."
+        },
+        {
+          id: 42,
+          num: "42",
+          category: "Режими та принципи",
+          q: "Які бувають режими реабілітаційних втручань за рівнем навантаження? Дайте коротку характеристику.",
+          a: "1. Холосте — пацієнт не відчуває навантаження або болю, дія виконується пасивно;\n2. Легке — мінімальне зусилля, може виконувати скільки завгодно, втома майже не відчувається, хоче збільшити навантаження;\n3. Нижче середнього — мало зусиль, повільний приріст втоми, за потреби може суттєво збільшити навантаження;\n4. Середнє — не багато і не мало зусиль, повільний приріст втоми, може відчутно збільшити навантаження;\n5. Вище середнього — багато зусиль, активний приріст втоми, виникає бажання полегшити інтенсивність;\n6. Важке — суттєві зусилля, швидкий приріст втоми, має думки про завершення дії;\n7. Максимальне — не здатний збільшити навантаження, сильне бажання відмовитись;\n8. Відмова від продовження — не здатний витримати навантаження, зупиняється під час дії."
+        },
+        {
+          id: 43,
+          num: "43",
+          category: "Режими та принципи",
+          q: "Які існують принципи реабілітації? Дайте коротку характеристику кожному принципу.",
+          a: "• Пацієнтоцентричність (людиноцентричність) — планування та проведення реабілітації з урахуванням потреб, можливостей та побажань особи або її законного представника та сім'ї;\n• Цілеспрямованість — організація процесу реабілітації визначена метою та завданнями;\n• Своєчасність — початок у гострому періоді або одразу після стабілізації стану; зміна плану відповідно до динаміки стану;\n• Послідовність — кожен наступний етап пов'язаний з попереднім, є підґрунтям для наступного і враховує фактичні зміни;\n• Безперервність — реабілітація відбувається безперервно протягом усіх періодів та етапів;\n• Функціональна спрямованість — спрямованість на досягнення оптимального рівня функціонування та якості життя особи у її середовищі."
+        },
+        {
+          id: 44,
+          num: "44",
+          category: "Система охорони здоров'я",
+          q: "Які існують рівні медичної допомоги та на яких надається реабілітаційна допомога?",
+          a: "Первинна медична допомога (первинний рівень) — консультації, діагностика та лікування найбільш поширених хвороб, травм, отруєнь, профілактика.\nСпеціалізована медична допомога (вторинний, третинний та четвертинний рівень) — надається із застосуванням високотехнологічного обладнання та/або складних процедур в амбулаторних або стаціонарних умовах.\nНа третинному та четвертинному рівні реабілітаційна допомога не надається."
+        },
+        {
+          id: 45,
+          num: "45",
+          category: "Фахівці та організації",
+          q: "Які існують міжнародні та українські організації у сфері реабілітації?",
+          a: "Міжнародні: Всесвітня організація охорони здоров'я (WHO), Міжнародне товариство фізичної та реабілітаційної медицини (ISPRM), Європейська рада фізичної та реабілітаційної медицини, Світова Фізіотерапія (World Physiotherapy), Всесвітня федерація ерготерапії (WFOT), Міжнародна асоціація логопедії та фоніатрії.\nУкраїнські: Українська Асоціація фізичної терапії, Всеукраїнське об'єднання фізичних терапевтів, Українське товариство ерготерапевтів, Українське товариство терапії мови і мовлення, Українське товариство фізичної та реабілітаційної медицини."
+        },
+        {
+          id: 46,
+          num: "46",
+          category: "Фахівці та організації",
+          q: "Які суб'єкти здійснюють організацію реабілітації або сприяють їй?",
+          a: "• Органи виконавчої влади (державне управління системою реабілітації та державних фінансових гарантій) та органи місцевого самоврядування;\n• Уповноважені органи професійного самоврядування та громадські об'єднання фахівців з реабілітації;\n• Суб'єкти, які здійснюють кадрове та наукове забезпечення системи реабілітації;\n• Громадські об'єднання осіб з обмеженнями повсякденного функціонування, осіб з інвалідністю та фахівців з реабілітації."
+        },
+        {
+          id: 47,
+          num: "47",
+          category: "Фахівці та організації",
+          q: "Які суб'єкти відносяться до отримувачів реабілітаційної допомоги?",
+          a: "1) Особи з обмеженнями повсякденного функціонування;\n2) Члени сімей осіб з обмеженнями повсякденного функціонування."
+        },
+        {
+          id: 48,
+          num: "48",
+          category: "Фахівці та організації",
+          q: "Які суб'єкти відносяться до надавачів реабілітаційної допомоги?",
+          a: "• Фахівці з реабілітації: лікарі фізичної та реабілітаційної медицини; фізичні терапевти; ерготерапевти; терапевти мови і мовлення; протезисти-ортезисти; психологи, психотерапевти; сестри медичні з реабілітації; асистенти фізичних терапевтів та ерготерапевтів.\n• Реабілітаційні заклади, відділення, підрозділи, інші уповноважені суб'єкти господарювання.\n• Мультидисциплінарні реабілітаційні команди."
+        },
+        {
+          id: 49,
+          num: "49",
+          category: "Фахівці та організації",
+          q: "Хто такий лікар фізичної та реабілітаційної медицини?",
+          a: "Фахівець в галузі реабілітації, який очолює реабілітаційну команду, аналізує та узагальнює інформацію про медичний та функціональний стан особи, особливості перебігу стану здоров'я, визначає обсяг та організовує медичну допомогу, зокрема діагностичні та лікувальні (фармакологічні та нефармакологічні) втручання, призначає допоміжні технології, протезування, ортезування."
+        },
+        {
+          id: 50,
+          num: "50",
+          category: "Фахівці та організації",
+          q: "Хто такий фізичний терапевт?",
+          a: "Фахівець в галузі охорони здоров'я, який займається розвитком, підтримкою та відновленням рухової та функціональної спроможності людини, здійснює реабілітаційні заходи з метою припинення або зменшення болю, відновлення функцій тканин, органів, систем та організму в цілому, досягнення нормального рівня здоров'я, фізичної самостійності та активності, оптимального фізичного стану та самопочуття пацієнтів."
+        },
+        {
+          id: 51,
+          num: "51",
+          category: "Фахівці та організації",
+          q: "Хто такий ерготерапевт?",
+          a: "Фахівець з реабілітації в галузі охорони здоров'я, який комплексно впливає на заняттєву активність та участь людини, групи людей або популяцій шляхом терапевтичного впливу на функції організму та адаптації середовища для досягнення максимально можливого рівня функціонування."
+        },
+        {
+          id: 52,
+          num: "52",
+          category: "Фахівці та організації",
+          q: "Хто такий терапевт мови й мовлення?",
+          a: "Фахівець з реабілітації в галузі охорони здоров'я, який спеціалізується на відновленні всього спектру розладів комунікації, зокрема й соціальних та когнітивних аспектах комунікації, годування та ковтання шляхом проведення прямих та опосередкованих інтервенцій."
+        },
+        {
+          id: 53,
+          num: "53",
+          category: "Фахівці та організації",
+          q: "Хто такий психолог та психотерапевт?",
+          a: "Психолог або психотерапевт — фахівець в галузі соціальних та поведінкових наук або в галузі охорони здоров'я, який виявляє розлади психічного або когнітивного здоров'я, надає емоційну підтримку, підбір та навчання стратегіям подолання труднощів і методам управління стресом.\nДля реабілітації в сфері охорони здоров'я підходять три спеціальності: лікар-психолог, лікар-психотерапевт та психолог з немедичною освітою зі спеціалізацією «Клінічна психологія»."
+        },
+        {
+          id: 54,
+          num: "54",
+          category: "Фахівці та організації",
+          q: "Хто такий протезист-ортезист?",
+          a: "Фахівець з надання клінічної оцінки, призначення, розробки технічного дизайну та виготовлення протезів та/або ортезів для пацієнтів. Фахівці з протезування та ортезування в Україні: інженер-технолог-протезист, технолог ортопедичний, технік-протезист-ортезист."
+        },
+        {
+          id: 55,
+          num: "55",
+          category: "Фахівці та організації",
+          q: "Хто такі асистенти фізичних терапевтів та ерготерапевтів?",
+          a: "Фахівці з фізичної реабілітації, які допомагають втілювати індивідуальний реабілітаційний план під керівництвом фізичного терапевта та/або ерготерапевта."
+        },
+        {
+          id: 56,
+          num: "56",
+          category: "Фахівці та організації",
+          q: "Хто такий соціальний працівник?",
+          a: "Фахівець, який організовує виявлення осіб і сімей у складних життєвих обставинах, розробляє та контролює заходи соціальної допомоги, координує роботу мультидисциплінарних команд, оцінює індивідуальні потреби клієнтів, виявляє та залучає ресурси необхідні для реалізації соціальних послуг, представляє їх інтереси та забезпечує якість надання соціальних послуг."
+        },
+        {
+          id: 57,
+          num: "57",
+          category: "Фахівці та організації",
+          q: "Дайте визначення поняттю «мультидисциплінарна реабілітаційна команда».",
+          a: "Це організаційно оформлена, функціонально виокремлена група фахівців з реабілітації, які об'єднані спільними метою та завданнями реабілітації та надають реабілітаційну допомогу високого та середнього обсягу в стаціонарних та амбулаторних закладах у гострому, післягострому та довготривалому реабілітаційних періодах."
+        },
+        {
+          id: 58,
+          num: "58",
+          category: "Законодавство, етика та оснащення",
+          q: "В яких документах визначені правові та професійні аспекти асистентів фізичних терапевтів та ерготерапевтів?",
+          a: "Конституція України; КЗпП України; Конвенція про права осіб з інвалідністю; Закони України («Про забезпечення функціонування української мови як державної», «Про відпустки», «Про вищу освіту», «Про соціальні послуги», «Основи законодавства України про охорону здоров'я», «Про основи соціальної захищеності осіб з інвалідністю в Україні», «Про реабілітацію осіб з інвалідністю», «Про державні фінансові гарантії медичного обслуговування населення», «Про реабілітацію у сфері охорони здоров'я», «Про захист персональних даних»); Постанови КМУ №1686 та №1268; Накази МОЗ №2553 та №1946; Ліцензійні умови з медичної практики; Професійний стандарт «Фізичний терапевт», «Мінімальні стандарти освіти ерготерапевтів»."
+        },
+        {
+          id: 59,
+          num: "59",
+          category: "Законодавство, етика та оснащення",
+          q: "Перерахуйте фахові компетентності фізичних терапевтів та ерготерапевтів.",
+          a: "Компетентності ФТ: оцінювання за біопсихосоціальною моделлю (фізична, когнітивна, психоемоційна сфери); розуміння клінічного діагнозу; встановлення пацієнтоорієнтованих цілей і розробка програми ФТ; науково-доказові втручання та контроль динаміки; професійна комунікація та документація; наукові дослідження; організація робочих процесів; рефлексивна діяльність та БПР; надання першої домедичної допомоги та основи тактичної медицини.\nКомпетентності ЕТ: критичне мислення щодо взаємозв'язку людини, здоров'я та заняттєвої активності; оцінювання особистих факторів, функцій організму та середовища; заняттєво-орієнтовані втручання; підбір, виготовлення та навчання користуванню допоміжними засобами; адаптація середовища (універсальний дизайн, розумне пристосування); менеджмент та лідерство; вирішення етичних дилем; документування; критична саморефлексія та БПР; домедична допомога при невідкладних станах."
+        },
+        {
+          id: 60,
+          num: "60",
+          category: "Законодавство, етика та оснащення",
+          q: "Що таке безперервний професійний розвиток, як він забезпечується та як контролюється?",
+          a: "Безперервний професійний розвиток (БПР) — безперервний процес навчання та вдосконалення професійних компетентностей працівників сфери охорони здоров'я, що дає їм змогу підтримувати або підвищувати рівень професійної діяльності. Згідно з ПКМУ працівники зобов'язані здійснювати БПР після отримання диплома за спеціальністю 227 «Терапія та реабілітація».\nЗаходи БПР: електронний навчальний курс, майстер-клас, симуляційний тренінг, тренінг (група до 20 осіб, 1+ день), семінар (група до 20 осіб), фахова (тематична) школа (групи 10–12 людей), наукова конференція, конгрес, з'їзд, симпозіум."
+        },
+        {
+          id: 61,
+          num: "61",
+          category: "Законодавство, етика та оснащення",
+          q: "Що таке поінформована згода?",
+          a: "Згода, в процесі якої фахівець з реабілітації: надає інформацію щодо доцільності та впливу терапії та своїх намірів; інформує, що терапія проводиться у найкращих інтересах пацієнта; обговорює варіанти втручання, переваги, недоліки, ризики, тривалість, вартість та відсутність конфлікту інтересів; відповідає на питання; інформує про право на відмову чи припинення терапії в будь-який момент; переконується, що пацієнт усе правильно зрозумів; інформує про участь студентів чи асистентів та право відмовитися від цього; отримує згоду на обстеження та втручання (бажано письмову, а для досліджень — обов'язково письмову)."
+        },
+        {
+          id: 62,
+          num: "62",
+          category: "Законодавство, етика та оснащення",
+          q: "Що таке означає практична діяльність заснована на доказах та академічній доброчесності?",
+          a: "Практична діяльність, що ґрунтується на доказах — це комплексний підхід, який об'єднує найкращі наявні докази досліджень, клінічний досвід, а також цінності та обставини отримувача послуг (та умови клінічної діяльності). Методологія спрямована на оптимізацію ресурсів та підвищення ефективності реабілітаційних послуг. Етапи: визначення клінічної проблеми чи питання, збір і аналіз доказів, застосування результатів у практиці та оцінка ефективності втручання."
+        },
+        {
+          id: 63,
+          num: "63",
+          category: "Законодавство, етика та оснащення",
+          q: "Які існують матеріально-технічні вимоги до реабілітаційних відділень?",
+          a: "Тонометр (щонайменше 4, в т.ч. педіатричний); пульсоксиметр (мінімум 2); безконтактний термометр; глюкометр; широка кушетка з регуляцією по висоті (мінімум 2); асистивне обладнання для мобільності (крісла колісні, палиці, милиці, ходунки, вертикалізатори, засоби альтернативної комунікації); ортези, бандажі, слінги; реабілітаційні поручні та бруси (у т.ч. з перешкодами); сходи-бруси; напівсфера балансувальна (мінімум 2); тренажери для сили та об'єму рухів; матеріали для сенсорної стимуляції; настінне або мобільне дзеркало; засоби для відновлення ADL та когнітивних функцій; фітболи; балансири; степ-платформи; велотренажер; шведська стінка; ротори для кінцівок; апарат для суглобів пальців; бігова доріжка; джгути, гантелі, еспандери, пластилін; страхувальні пояси (мінімум 2); гоніометри, динамометри, пінчметри; засоби для одягання/ковтання/годування; стандартизовані тести."
+        },
+        {
+          id: 64,
+          num: "64",
+          category: "Алгоритми та засоби ФТ і ЕТ",
+          q: "Опишіть алгоритм роботи фізичного терапевта.",
+          a: "1. Знайомство: встановлення контакту, представлення себе, формування портрету клієнта, отримання поінформованої згоди, організаційна інформація.\n2. Обстеження ФТ: опитування та збір анамнезу, спостереження, тестування та вимірювання, аналіз даних, кодування порушень за моделлю МКФ.\n3. Планування індивідуальної програми ФТ: визначення реабілітаційного потенціалу та прогнозу, мети, завдань та стратегії ФТ, технології втручання і контролю, письмове оформлення програми.\n4. Проведення втручань та актуалізація програми: проведення втручань, етапна/поточна/оперативна оцінка стану пацієнта, оцінка ходу виконання та актуалізація програми.\n5. Завершення програми ФТ: оцінка ефективності втручань, формування виписки, скерування до інших фахівців, подальший контроль."
+        },
+        {
+          id: 65,
+          num: "60 (фін.)",
+          category: "Алгоритми та засоби ФТ і ЕТ",
+          q: "Опишіть алгоритм роботи ерготерапевта.",
+          a: "1. Інтерв'ю та ерготерапевтичне обстеження: скринінг потреби у ЕТ; оцінювання заняттєвих потреб; готовність клієнта до участі; визначення особистісних факторів та факторів середовища; визначення статусу структур та функцій тіла; створення базового та заняттєвого профілю клієнта.\n2. Співпраця з клієнтом для визначення його заняттєвих потреб, мети та завдань.\n3. Планування ерготерапевтичних втручань.\n4. Ерготерапевтичне втручання та актуалізація програми: градуювання, адаптація або модифікація заняттєвої активності, навчання заняттєвій активності, поступове ускладнення діяльності.\n5. Завершення програми ерготерапії: співпраця з сім'єю, громадою, школою чи роботою; адаптація помешкання/робочого/навчального середовища; оцінка результатів та ефективності; формування виписки."
+        },
+        {
+          id: 66,
+          num: "61 (фін.)",
+          category: "Алгоритми та засоби ФТ і ЕТ",
+          q: "Перерахуйте засоби фізичного терапевта.",
+          a: "Терапевтичні вправи (спрямовані на розвиток сили, гнучкості, витривалості, швидкості, координації та спритності; розвиток функціонування; активізацію обміну речовин; стимуляцію дренажної функції; зменшення болю та запалення; релаксацію), мануальна терапія, преформовані фізичні чинники (електроміостимуляція, тепло- та холодотерапія, ударно-хвильова терапія), гідротерапія, анімалтерапія, допоміжні засоби реабілітації."
+        },
+        {
+          id: 67,
+          num: "62 (фін.)",
+          category: "Алгоритми та засоби ФТ і ЕТ",
+          q: "Перерахуйте засоби ерготерапевта.",
+          a: "• Підготовчі: преформовані фізичні чинники (тепло, холод, міостимуляція, ударно-хвильова терапія), позиціонування, мобілізація суглобів, сенсорна стимуляція, методики фасилітації та інгібіції, підбір адаптивних та технічних засобів реабілітації;\n• Терапевтичні вправи і терапевтичні заняття: розвиток фізичних якостей, мимовільних та довільних рухових функцій, розумових функцій, сенсорних функцій (зорового сприйняття, вестибулярної, пропріоцептивної, сенсорної інтеграції), процесуальних умінь та навичок (ініціювати, підтримувати увагу, планувати, організовувати, пристосовуватися), умінь соціальної взаємодії (вступати в контакт, проявляти емоції, уточнювати, відповідати);\n• Терапевтичне використання заняттєвої активності."
+        }
+      ];
+
+      // Безпечне сховище (працює навіть коли localStorage заблокований у sandbox iframe)
+      var memoryStorage = {};
+      var STORAGE_KEY = "hnu_ft_et_exam_v2";
+
+      function safeLoadState() {
+        var base = {
+          theme: "light",
+          knownIds: [],
+          streak: 0,
+          quizCorrect: 0,
+          quizTotal: 0
+        };
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              base.theme = parsed.theme === "dark" ? "dark" : "light";
+              base.knownIds = Array.isArray(parsed.knownIds) ? parsed.knownIds : [];
+              base.streak = Number(parsed.streak) || 0;
+              base.quizCorrect = Number(parsed.quizCorrect) || 0;
+              base.quizTotal = Number(parsed.quizTotal) || 0;
+            }
+          }
+        } catch (e) {
+          if (memoryStorage[STORAGE_KEY]) {
+            return memoryStorage[STORAGE_KEY];
+          }
+        }
+        return base;
+      }
+
+      function safeSaveState(st) {
+        memoryStorage[STORAGE_KEY] = JSON.parse(JSON.stringify(st));
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+        } catch (e) {
+          // Ігноруємо помилку безпеки в пісочниці — дані збережено у memoryStorage
+        }
+      }
+
+      var appState = safeLoadState();
+
+      // Стан інтерфейсу
+      var fcList = QUESTIONS.slice();
+      var fcIndex = 0;
+      var fcFlipped = false;
+
+      var examQuestions = [];
+      var examSecondsLeft = 600;
+      var examInterval = null;
+      var examRunning = false;
+
+      var currentQuizItem = null;
+      var quizAnswered = false;
+
+      // Допоміжні функції
+      function showToast(msg) {
+        var el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(el._t);
+        el._t = setTimeout(function () {
+          el.classList.remove("show");
+        }, 2200);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function applyTheme() {
+        var root = document.documentElement;
+        var btn = document.getElementById("theme-btn");
+        if (appState.theme === "dark") {
+          root.classList.add("dark");
+          btn.textContent = "☀️ Світла";
+        } else {
+          root.classList.remove("dark");
+          btn.textContent = "🌙 Темна";
+        }
+      }
+
+      function updateProgressUI() {
+        var total = QUESTIONS.length;
+        var known = appState.knownIds.length;
+        var pct = Math.round((known / total) * 100);
+        document.getElementById("progress-text").textContent = known + " / " + total + " (" + pct + "%)";
+        document.getElementById("progress-bar").style.width = pct + "%";
+      }
+
+      function populateCategorySelects() {
+        var cats = [];
+        QUESTIONS.forEach(function (item) {
+          if (cats.indexOf(item.category) === -1) {
+            cats.push(item.category);
+          }
+        });
+
+        var selectIds = ["fc-category", "quiz-category", "cat-filter"];
+        selectIds.forEach(function (id) {
+          var sel = document.getElementById(id);
+          sel.innerHTML = '<option value="all">Усі теми (' + QUESTIONS.length + ')</option>';
+          cats.forEach(function (c) {
+            var count = QUESTIONS.filter(function (q) { return q.category === c; }).length;
+            var opt = document.createElement("option");
+            opt.value = c;
+            opt.textContent = c + " (" + count + ")";
+            sel.appendChild(opt);
+          });
+        });
+      }
+
+      // Перемикання вкладок
+      function switchTab(tabName) {
+        var btns = document.querySelectorAll(".tab-btn");
+        btns.forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-tab") === tabName);
+        });
+        var panels = document.querySelectorAll(".panel");
+        panels.forEach(function (p) {
+          p.classList.toggle("active", p.id === "tab-" + tabName);
+        });
+      }
+
+      // ================= 1. КАРТКИ =================
+      function filterFlashcards(preserveOrder) {
+        var cat = document.getElementById("fc-category").value;
+        var status = document.getElementById("fc-status").value;
+        var term = document.getElementById("fc-search").value.trim().toLowerCase();
+
+        var filtered = QUESTIONS.filter(function (q) {
+          if (cat !== "all" && q.category !== cat) return false;
+          var isKnown = appState.knownIds.indexOf(q.id) !== -1;
+          if (status === "known" && !isKnown) return false;
+          if (status === "learning" && isKnown) return false;
+          if (term) {
+            var hay = (q.num + " " + q.q + " " + q.a).toLowerCase();
+            if (hay.indexOf(term) === -1) return false;
+          }
+          return true;
+        });
+
+        if (!preserveOrder) {
+          fcList = filtered;
+        } else {
+          // Зберігаємо поточний порядок, якщо перемішували
+          var allowedIds = filtered.map(function (x) { return x.id; });
+          fcList = fcList.filter(function (x) { return allowedIds.indexOf(x.id) !== -1; });
+          if (fcList.length !== filtered.length) {
+            fcList = filtered;
+          }
+        }
+
+        if (fcIndex >= fcList.length) fcIndex = 0;
+        fcFlipped = false;
+        renderFlashcard();
+      }
+
+      function renderFlashcard() {
+        var emptyEl = document.getElementById("fc-empty");
+        var workEl = document.getElementById("fc-workspace");
+
+        if (fcList.length === 0) {
+          emptyEl.style.display = "block";
+          workEl.style.display = "none";
+          return;
+        }
+
+        emptyEl.style.display = "none";
+        workEl.style.display = "block";
+
+        var item = fcList[fcIndex];
+        var isKnown = appState.knownIds.indexOf(item.id) !== -1;
+
+        document.getElementById("fc-cat-badge").textContent = item.category;
+        var stBadge = document.getElementById("fc-state-badge");
+        stBadge.textContent = isKnown ? "✅ Вивчено" : "⏳ Ще вчу";
+        stBadge.className = "badge " + (isKnown ? "badge-know" : "badge-learn");
+
+        document.getElementById("fc-counter").textContent = "Картка " + (fcIndex + 1) + " з " + fcList.length;
+        document.getElementById("fc-num-label").textContent = "Питання №" + item.num;
+        document.getElementById("fc-q-text").textContent = item.q;
+        document.getElementById("fc-a-text").textContent = item.a;
+
+        var box = document.getElementById("flashcard-box");
+        var hint = document.getElementById("fc-hint");
+        var ansWrap = document.getElementById("fc-answer-wrap");
+        var toggleBtn = document.getElementById("fc-toggle-btn");
+
+        if (fcFlipped) {
+          box.classList.add("revealed");
+          hint.style.display = "none";
+          ansWrap.style.display = "block";
+          toggleBtn.textContent = "Сховати відповідь";
+        } else {
+          box.classList.remove("revealed");
+          hint.style.display = "block";
+          ansWrap.style.display = "none";
+          toggleBtn.textContent = "Показати відповідь";
+        }
+      }
+
+      function toggleFlashcard() {
+        if (fcList.length === 0) return;
+        fcFlipped = !fcFlipped;
+        renderFlashcard();
+      }
+
+      function markFlashcard(known) {
+        if (fcList.length === 0) return;
+        var item = fcList[fcIndex];
+        var idx = appState.knownIds.indexOf(item.id);
+
+        if (known && idx === -1) {
+          appState.knownIds.push(item.id);
+          showToast("Позначено як «Знаю»!");
+        } else if (!known && idx !== -1) {
+          appState.knownIds.splice(idx, 1);
+          showToast("Додано до повторення");
+        } else {
+          showToast(known ? "Вже у вивчених" : "Залишено для повторення");
+        }
+
+        safeSaveState(appState);
+        updateProgressUI();
+
+        // Переходимо до наступної картки
+        if (fcList.length > 1) {
+          fcIndex = (fcIndex + 1) % fcList.length;
+        }
+        fcFlipped = false;
+        filterFlashcards(true);
+      }
+
+      // ================= 2. СИМУЛЯТОР ІСПИТУ =================
+      function formatClock(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+      }
+
+      function updateExamTimerDisplay() {
+        var el = document.getElementById("exam-timer");
+        el.textContent = formatClock(Math.max(0, examSecondsLeft));
+        el.classList.toggle("urgent", examSecondsLeft <= 60);
+      }
+
+      function stopExamTimer() {
+        examRunning = false;
+        clearInterval(examInterval);
+        document.getElementById("exam-start-pause").textContent = "▶ Старт";
+      }
+
+      function toggleExamTimer() {
+        if (examRunning) {
+          stopExamTimer();
+          showToast("Таймер на паузі");
+        } else {
+          if (examSecondsLeft <= 0) examSecondsLeft = 600;
+          examRunning = true;
+          document.getElementById("exam-start-pause").textContent = "⏸ Пауза";
+          clearInterval(examInterval);
+          examInterval = setInterval(function () {
+            examSecondsLeft--;
+            updateExamTimerDisplay();
+            if (examSecondsLeft <= 0) {
+              stopExamTimer();
+              showToast("⏰ 10 хвилин вичерпано! Продемонструйте написаний текст.");
+            }
+          }, 1000);
+        }
+      }
+
+      function generateExamTicket() {
+        stopExamTimer();
+        examSecondsLeft = 600;
+        updateExamTimerDisplay();
+
+        var pool = QUESTIONS.slice();
+        var i1 = Math.floor(Math.random() * pool.length);
+        var q1 = pool.splice(i1, 1)[0];
+        var i2 = Math.floor(Math.random() * pool.length);
+        var q2 = pool.splice(i2, 1)[0];
+        examQuestions = [q1, q2];
+
+        var container = document.getElementById("exam-questions");
+        container.innerHTML = examQuestions.map(function (item, idx) {
+          return (
+            '<div class="exam-q-card">' +
+              '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+                '<span class="badge badge-cat">Письмове питання ' + (idx + 1) + ' • №' + escapeHtml(item.num) + '</span>' +
+              '</div>' +
+              '<h3>' + escapeHtml(item.q) + '</h3>' +
+              '<textarea class="exam-textarea" placeholder="Занотуйте ключові тези відповіді для самоперевірки..."></textarea>' +
+              '<div class="exam-model" style="display:none;">' +
+                '<div style="font-size:12px; font-weight:800; color:var(--primary); margin-bottom:4px;">Еталонна відповідь:</div>' +
+                '<div style="white-space:pre-line;">' + escapeHtml(item.a) + '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        document.getElementById("exam-blitz-area").style.display = "none";
+        document.getElementById("exam-blitz-area").innerHTML = "";
+      }
+
+      function revealExamModels() {
+        var models = document.querySelectorAll("#exam-questions .exam-model");
+        models.forEach(function (m) {
+          m.style.display = "block";
+        });
+        showToast("Еталонні відповіді відкрито");
+      }
+
+      function generateBlitzQuestions() {
+        var count = Math.floor(Math.random() * 3) + 1; // від 1 до 3 питань
+        var usedIds = examQuestions.map(function (x) { return x.id; });
+        var pool = QUESTIONS.filter(function (q) { return usedIds.indexOf(q.id) === -1; });
+        var picked = [];
+
+        for (var i = 0; i < count && pool.length > 0; i++) {
+          var r = Math.floor(Math.random() * pool.length);
+          picked.push(pool.splice(r, 1)[0]);
+        }
+
+        var area = document.getElementById("exam-blitz-area");
+        area.style.display = "block";
+        area.innerHTML =
+          '<div style="font-weight:800; font-size:15px; margin-bottom:6px;">🎤 Додаткові усні питання викладача (' + picked.length + ' шт.):</div>' +
+          picked.map(function (item, i) {
+            return (
+              '<div class="blitz-item">' +
+                '<div style="font-size:12px; font-weight:700; color:var(--primary);">Додаткове питання ' + (i + 1) + ' (№' + escapeHtml(item.num) + ')</div>' +
+                '<div style="font-weight:700; margin:4px 0 8px;">' + escapeHtml(item.q) + '</div>' +
+                '<details>' +
+                  '<summary style="cursor:pointer; font-size:13px; font-weight:700; color:var(--accent);">Перевірити відповідь</summary>' +
+                  '<div style="margin-top:8px; font-size:14px; white-space:pre-line;">' + escapeHtml(item.a) + '</div>' +
+                '</details>' +
+              '</div>'
+            );
+          }).join("");
+      }
+
+      // ================= 3. ВІКТОРИНА =================
+      function shortenText(text, maxLen) {
+        var clean = text.replace(/\s+/g, " ").trim();
+        if (clean.length <= maxLen) return clean;
+        return clean.slice(0, maxLen).trim() + "…";
+      }
+
+      function renderQuizQuestion() {
+        var cat = document.getElementById("quiz-category").value;
+        var pool = QUESTIONS.filter(function (q) {
+          return cat === "all" || q.category === cat;
+        });
+        if (pool.length < 4) pool = QUESTIONS.slice();
+
+        var correctItem = pool[Math.floor(Math.random() * pool.length)];
+        currentQuizItem = correctItem;
+        quizAnswered = false;
+
+        // Підбираємо 3 унікальні дистрактори з різних питань
+        var distractorPool = QUESTIONS.filter(function (q) {
+          return q.id !== correctItem.id && q.a !== correctItem.a;
+        });
+        var distractors = [];
+        while (distractors.length < 3 && distractorPool.length > 0) {
+          var idx = Math.floor(Math.random() * distractorPool.length);
+          var cand = distractorPool.splice(idx, 1)[0];
+          var shortCand = shortenText(cand.a, 240);
+          if (distractors.every(function (d) { return d.text !== shortCand; })) {
+            distractors.push({ text: shortCand, isCorrect: false });
+          }
+        }
+
+        var options = [{ text: shortenText(correctItem.a, 240), isCorrect: true }].concat(distractors);
+        // Перемішуємо варіанти
+        for (var i = options.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = options[i];
+          options[i] = options[j];
+          options[j] = tmp;
+        }
+
+        document.getElementById("quiz-q-meta").textContent = "Питання №" + correctItem.num + " • " + correctItem.category;
+        document.getElementById("quiz-q-text").textContent = correctItem.q;
+
+        var fb = document.getElementById("quiz-feedback");
+        fb.style.display = "none";
+        fb.innerHTML = "";
+
+        var optContainer = document.getElementById("quiz-options");
+        optContainer.innerHTML = "";
+
+        var letters = ["А", "Б", "В", "Г"];
+        options.forEach(function (opt, idx) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-opt";
+          btn.innerHTML = "<strong style='margin-right:8px; color:var(--primary);'>" + letters[idx] + ".</strong><span>" + escapeHtml(opt.text) + "</span>";
+          btn.addEventListener("click", function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            appState.quizTotal++;
+
+            var allBtns = optContainer.querySelectorAll(".quiz-opt");
+            allBtns.forEach(function (b, bIdx) {
+              b.disabled = true;
+              if (options[bIdx].isCorrect) {
+                b.classList.add("correct");
+              }
+            });
+
+            if (opt.isCorrect) {
+              appState.quizCorrect++;
+              appState.streak++;
+              fb.innerHTML = "<strong style='color:var(--success);'>✅ Правильно!</strong><div style='margin-top:6px; white-space:pre-line;'>" + escapeHtml(correctItem.a) + "</div>";
+            } else {
+              btn.classList.add("wrong");
+              appState.streak = 0;
+              fb.innerHTML = "<strong style='color:var(--danger);'>❌ Неправильно.</strong> <span style='font-weight:700;'>Правильна відповідь:</span><div style='margin-top:6px; white-space:pre-line;'>" + escapeHtml(correctItem.a) + "</div>";
+            }
+
+            fb.style.display = "block";
+            updateQuizStatsUI();
+            safeSaveState(appState);
+          });
+          optContainer.appendChild(btn);
+        });
+      }
+
+      function updateQuizStatsUI() {
+        document.getElementById("quiz-streak").textContent = appState.streak;
+        document.getElementById("quiz-score").textContent = appState.quizCorrect + " / " + appState.quizTotal;
+      }
+
+      // ================= 4. ШПАРГАЛКА =================
+      function highlightQuery(text, query) {
+        var safe = escapeHtml(text);
+        if (!query) return safe;
+        var escapedQ = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        var re = new RegExp("(" + escapedQ + ")", "gi");
+        return safe.replace(re, "<mark>$1</mark>");
+      }
+
+      function renderCatalog() {
+        var query = document.getElementById("cat-search").value.trim();
+        var qLower = query.toLowerCase();
+        var cat = document.getElementById("cat-filter").value;
+
+        var items = QUESTIONS.filter(function (item) {
+          if (cat !== "all" && item.category !== cat) return false;
+          if (qLower) {
+            var hay = (item.num + " " + item.q + " " + item.a).toLowerCase();
+            if (hay.indexOf(qLower) === -1) return false;
+          }
+          return true;
+        });
+
+        document.getElementById("cat-count-label").textContent = "Показано: " + items.length + " з " + QUESTIONS.length + " питань";
+
+        var listEl = document.getElementById("catalog-list");
+        listEl.innerHTML = "";
+
+        items.forEach(function (item) {
+          var isKnown = appState.knownIds.indexOf(item.id) !== -1;
+          var card = document.createElement("div");
+          card.className = "catalog-item" + (qLower ? " open" : "");
+
+          var head = document.createElement("div");
+          head.className = "catalog-head";
+          head.innerHTML =
+            '<div class="catalog-q-title">' +
+              '<span class="catalog-num">№' + escapeHtml(item.num) + '.</span>' +
+              highlightQuery(item.q, query) +
+            '</div>' +
+            '<span class="badge ' + (isKnown ? "badge-know" : "badge-cat") + '" style="flex-shrink:0;">' +
+              (isKnown ? "✅ Знаю" : "Розгорнути") +
+            '</span>';
+
+          var body = document.createElement("div");
+          body.className = "catalog-body";
+          body.innerHTML =
+            '<div>' + highlightQuery(item.a, query) + '</div>' +
+            '<div class="catalog-footer">' +
+              '<button type="button" class="btn-secondary cat-toggle-know" style="padding:6px 12px; font-size:12.5px;">' +
+                (isKnown ? "🔁 Прибрати з вивчених" : "✅ Позначити як «Знаю»") +
+              '</button>' +
+            '</div>';
+
+          head.addEventListener("click", function () {
+            card.classList.toggle("open");
+          });
+
+          body.querySelector(".cat-toggle-know").addEventListener("click", function (e) {
+            e.stopPropagation();
+            var idx = appState.knownIds.indexOf(item.id);
+            if (idx === -1) {
+              appState.knownIds.push(item.id);
+              showToast("Питання №" + item.num + " вивчено!");
+            } else {
+              appState.knownIds.splice(idx, 1);
+              showToast("Питання №" + item.num + " повернуто у вивчення");
+            }
+            safeSaveState(appState);
+            updateProgressUI();
+            renderCatalog();
+            renderFlashcard();
+          });
+
+          card.appendChild(head);
+          card.appendChild(body);
+          listEl.appendChild(card);
+        });
+      }
+
+      // ================= ПРИВ'ЯЗКА ПОДІЙ ТА СТАРТ =================
+      applyTheme();
+      populateCategorySelects();
+      updateProgressUI();
+      updateQuizStatsUI();
+
+      // Вкладки
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          switchTab(btn.getAttribute("data-tab"));
+        });
+      });
+
+      // Тема та скидання
+      document.getElementById("theme-btn").addEventListener("click", function () {
+        appState.theme = appState.theme === "dark" ? "light" : "dark";
+        applyTheme();
+        safeSaveState(appState);
+      });
+
+      document.getElementById("reset-btn").addEventListener("click", function () {
+        appState.knownIds = [];
+        appState.streak = 0;
+        appState.quizCorrect = 0;
+        appState.quizTotal = 0;
+        safeSaveState(appState);
+        updateProgressUI();
+        updateQuizStatsUI();
+        filterFlashcards(false);
+        renderCatalog();
+        showToast("Прогрес вивчення скинуто");
+      });
+
+      // Події карток
+      document.getElementById("fc-category").addEventListener("change", function () { filterFlashcards(false); });
+      document.getElementById("fc-status").addEventListener("change", function () { filterFlashcards(false); });
+      document.getElementById("fc-search").addEventListener("input", function () { filterFlashcards(false); });
+      document.getElementById("fc-clear-filters").addEventListener("click", function () {
+        document.getElementById("fc-category").value = "all";
+        document.getElementById("fc-status").value = "all";
+        document.getElementById("fc-search").value = "";
+        filterFlashcards(false);
+      });
+
+      document.getElementById("fc-shuffle").addEventListener("click", function () {
+        for (var i = fcList.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = fcList[i];
+          fcList[i] = fcList[j];
+          fcList[j] = t;
+        }
+        fcIndex = 0;
+        fcFlipped = false;
+        renderFlashcard();
+        showToast("Колоду карток перемішано");
+      });
+
+      document.getElementById("flashcard-box").addEventListener("click", toggleFlashcard);
+      document.getElementById("fc-toggle-btn").addEventListener("click", toggleFlashcard);
+      document.getElementById("fc-prev").addEventListener("click", function () {
+        if (fcList.length === 0) return;
+        fcIndex = (fcIndex - 1 + fcList.length) % fcList.length;
+        fcFlipped = false;
+        renderFlashcard();
+      });
+      document.getElementById("fc-next").addEventListener("click", function () {
+        if (fcList.length === 0) return;
+        fcIndex = (fcIndex + 1) % fcList.length;
+        fcFlipped = false;
+        renderFlashcard();
+      });
+      document.getElementById("fc-mark-repeat").addEventListener("click", function () { markFlashcard(false); });
+      document.getElementById("fc-mark-know").addEventListener("click", function () { markFlashcard(true); });
+
+      // Події симулятора іспиту
+      document.getElementById("exam-start-pause").addEventListener("click", toggleExamTimer);
+      document.getElementById("exam-timer-reset").addEventListener("click", function () {
+        stopExamTimer();
+        examSecondsLeft = 600;
+        updateExamTimerDisplay();
+        showToast("Таймер скинуто на 10:00");
+      });
+      document.getElementById("exam-new-ticket").addEventListener("click", function () {
+        generateExamTicket();
+        showToast("Згенеровано новий екзаменаційний білет");
+      });
+      document.getElementById("exam-reveal-btn").addEventListener("click", revealExamModels);
+      document.getElementById("exam-blitz-btn").addEventListener("click", generateBlitzQuestions);
+
+      // Події вікторини
+      document.getElementById("quiz-category").addEventListener("change", renderQuizQuestion);
+      document.getElementById("quiz-next-btn").addEventListener("click", renderQuizQuestion);
+
+      // Події шпаргалки
+          document.getElementById("cat-search").addEventListener("input", renderCatalog);
+      document.getElementById("cat-filter").addEventListener("change", renderCatalog);
+      document.getElementById("cat-expand-all").addEventListener("click", function () {
+        document.querySelectorAll("#catalog-list .catalog-item").forEach(function (el) {
+          el.classList.add("open");
+        });
+      });
+      document.getElementById("cat-collapse-all").addEventListener("click", function () {
+        document.querySelectorAll("#catalog-list .catalog-item").forEach(function (el) {
+          el.classList.remove("open");
+        });
+      });
+
+      // Ініціалізація всіх 4 розділів
+      filterFlashcards(false);
+      generateExamTicket();
+      renderQuizQuestion();
+      renderCatalog();
+    });
+  </script>
+</body>
+</html>
